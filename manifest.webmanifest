@@ -1,6 +1,6 @@
 {
-  "name": "Salary Tracker",
-  "short_name": "Salary",
+  "name": "Salary Tracker TEST",
+  "short_name": "Salary Test",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#F2F4F7",
@@ -18,5 +18,7 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "scope": "./",
+  "id": "./"
 }

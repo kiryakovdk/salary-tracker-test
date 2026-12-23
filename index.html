@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Salary Tracker v0.14.6 • UI 2026 • Appearance</title>
+<title>Salary Tracker TEST • Isolated data</title>
 <meta name="theme-color" content="#F2F4F7">
 <script id="appearance-init">
 (function(){
@@ -345,7 +345,7 @@ body{padding-bottom:88px}
 
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Salary Tracker">
+<meta name="apple-mobile-web-app-title" content="Salary Tracker TEST">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-180.png">
 
@@ -496,7 +496,7 @@ footer{color:#53637a;font-size:11px}
 <body>
 <div class="wrap">
 <header>
- <h1><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M8 7h8M5 13v2a7 7 0 0 0 14 0v-2M3 15l2-2 2 2M17 15l2-2 2 2"/><circle cx="12" cy="4" r="2"/></svg></span><span>Salary Tracker<small>ONBOARD FINANCE</small></span></h1><div class="badge">LIVE</div>
+ <h1><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M8 7h8M5 13v2a7 7 0 0 0 14 0v-2M3 15l2-2 2 2M17 15l2-2 2 2"/><circle cx="12" cy="4" r="2"/></svg></span><span>Salary Tracker<small>TEST • SEPARATE DATA</small></span></h1><div class="badge">LIVE</div>
 </header>
 
 <div class="card hero screen-card screen-home" id="heroCard">
@@ -760,8 +760,8 @@ function getTravelExpenses(){
   return Math.max(0,parseFloat($("travelExpenses")?.value)||0);
 }
 
-const MONTHLY_EXPENSES_KEY="salaryTrackerMonthlyExpenses";
-const MONTHLY_BONUSES_KEY="salaryTrackerMonthlyBonuses";
+const MONTHLY_EXPENSES_KEY="salaryTrackerTest:v1:MonthlyExpenses";
+const MONTHLY_BONUSES_KEY="salaryTrackerTest:v1:MonthlyBonuses";
 function getMonthlyBonuses(){
  try{
   const x=JSON.parse(localStorage.getItem(MONTHLY_BONUSES_KEY)||"{}");
@@ -939,7 +939,7 @@ function initDates(){
  $("forecast").value=localInput(f);
 }
 function save(){
- localStorage.setItem("salaryTracker",JSON.stringify({
+ localStorage.setItem("salaryTrackerTest:v1:Contract",JSON.stringify({
   salary:$("salary").value,start:$("start").value,end:$("end").value,signoff:$("signoff").value,forecast:$("forecast").value,
   sleepStart:$("sleepStart").value,sleepEnd:$("sleepEnd").value,
   travelStart:$("travelStart").value,
@@ -947,7 +947,7 @@ function save(){
  }));
 }
 function load(){
- let x=localStorage.getItem("salaryTracker");
+ let x=localStorage.getItem("salaryTrackerTest:v1:Contract");
  if(!x){initDates();return}
  try{
   x=JSON.parse(x);
@@ -1006,7 +1006,7 @@ async function loadRates(){
       if(!usd || !eur || !cny) throw new Error("USD/EUR/CNY not found");
 
       rates={usdRub:usd,eurRub:eur,cnyRub:cny};
-      localStorage.setItem("salaryTrackerRates",JSON.stringify({...rates,updated:Date.now()}));
+      localStorage.setItem("salaryTrackerTest:v1:Rates",JSON.stringify({...rates,updated:Date.now()}));
 
       $("rubRate").textContent="1 USD = ₽"+usd.toFixed(4);
       $("eurRate").textContent="1 EUR = ₽"+eur.toFixed(4);
@@ -1016,7 +1016,7 @@ async function loadRates(){
     }catch(e){}
   }
 
-  const saved=JSON.parse(localStorage.getItem("salaryTrackerRates")||"null");
+  const saved=JSON.parse(localStorage.getItem("salaryTrackerTest:v1:Rates")||"null");
   if(saved && saved.usdRub && saved.eurRub && saved.cnyRub){
     rates=saved;
   }else{
@@ -1066,7 +1066,7 @@ function updateOvertime(end,signoff,now,salary,payStart){
 
 function getHistory(){
  try{
-  const raw=localStorage.getItem("salaryTrackerHistory");
+  const raw=localStorage.getItem("salaryTrackerTest:v1:History");
   const x=raw?JSON.parse(raw):[];
   const valid=Array.isArray(x)?x.filter(item=>item&&typeof item==="object"&&!Array.isArray(item)&&!item.test):[];
   if(Array.isArray(x)&&valid.length!==x.length)saveHistory(valid);
@@ -1078,7 +1078,7 @@ function getHistory(){
 }
 function saveHistory(history){
  try{
-  localStorage.setItem("salaryTrackerHistory",JSON.stringify(Array.isArray(history)?history:[]));
+  localStorage.setItem("salaryTrackerTest:v1:History",JSON.stringify(Array.isArray(history)?history:[]));
   return true;
  }catch(e){
   console.error("History could not be saved",e);
@@ -1322,8 +1322,8 @@ function archiveCompletedContract(start,end,signoff,salary){
 
 /* ---------- WOA / Warlike Operations Area ---------- */
 const WOA_MIN_DAYS=5;
-const WOA_STORAGE_KEY="salaryTrackerWoaEntries";
-const WOA_WAGE_KEY="salaryTrackerWoaBasicWage";
+const WOA_STORAGE_KEY="salaryTrackerTest:v1:WoaEntries";
+const WOA_WAGE_KEY="salaryTrackerTest:v1:WoaBasicWage";
 
 function getWoaEntries(){
  try{
@@ -1490,7 +1490,7 @@ function refreshWoaStats(){
 function initWoa(){
  const wage=$("woaBasicWage");
  if(wage){
-  const savedSettings=JSON.parse(localStorage.getItem("salaryTracker")||"null");
+  const savedSettings=JSON.parse(localStorage.getItem("salaryTrackerTest:v1:Contract")||"null");
   const savedLegacy=localStorage.getItem(WOA_WAGE_KEY);
   if(savedSettings && savedSettings.woaBasicWage!=null){
     wage.value=savedSettings.woaBasicWage;
@@ -2137,15 +2137,15 @@ $("completeContractBtn").addEventListener("click",()=>{
  archiveCompletedContract(start,end,signoff,salary);
  update();
 });
-$("reset").onclick=()=>{localStorage.removeItem("salaryTracker");localStorage.removeItem("salaryTrackerEarningsGoal");localStorage.removeItem(MONTHLY_EXPENSES_KEY);localStorage.removeItem(MONTHLY_BONUSES_KEY);localStorage.removeItem(WOA_WAGE_KEY);$("earningsGoal").value="";$("travelStart").value="";$("woaBasicWage").value="";$("travelExpenses").value="";initDates();$("salary").value=5100;update()};
+$("reset").onclick=()=>{localStorage.removeItem("salaryTrackerTest:v1:Contract");localStorage.removeItem("salaryTrackerTest:v1:EarningsGoal");localStorage.removeItem(MONTHLY_EXPENSES_KEY);localStorage.removeItem(MONTHLY_BONUSES_KEY);localStorage.removeItem(WOA_WAGE_KEY);$("earningsGoal").value="";$("travelStart").value="";$("woaBasicWage").value="";$("travelExpenses").value="";initDates();$("salary").value=5100;update()};
 $("nowEnd").onclick=()=>{let d=getDate("start")||new Date();d=new Date(d);d.setMonth(d.getMonth()+4);$("end").value=localInput(d);$("signoff").value=localInput(d);update()};
 $("nowForecast").onclick=()=>{let d=new Date();d.setDate(d.getDate()+30);$("forecast").value=localInput(d);update()};
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{}));
 }
-const savedGoal=localStorage.getItem("salaryTrackerEarningsGoal");
+const savedGoal=localStorage.getItem("salaryTrackerTest:v1:EarningsGoal");
 if(savedGoal!==null) $("earningsGoal").value=savedGoal;
-$("earningsGoal").addEventListener("input",()=>{localStorage.setItem("salaryTrackerEarningsGoal",$("earningsGoal").value);update();});
+$("earningsGoal").addEventListener("input",()=>{localStorage.setItem("salaryTrackerTest:v1:EarningsGoal",$("earningsGoal").value);update();});
 load();renderHistory();loadRates();initWoa();update();setInterval(update,1000);setInterval(loadRates, 6*60*60*1000);
 
 
@@ -2172,7 +2172,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  setScreen("home");
 });
 </script>
-<div class="app-version">Salary Tracker • v0.14.6 • Build 2026-11-10</div>
+<div class="app-version">Salary Tracker TEST • v0.14.6 • Independent storage</div>
 
 <nav class="bottom-nav" aria-label="Main navigation">
  <div class="bottom-nav-inner">
