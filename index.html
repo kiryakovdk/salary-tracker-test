@@ -3,7 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Salary Tracker v0.14.6 • UI 2026</title>
+<title>Salary Tracker v0.14.6 • UI 2026 • Appearance</title>
+<meta name="theme-color" content="#F2F4F7">
+<script id="appearance-init">
+(function(){
+ const key="salaryTrackerTestAppearance", root=document.documentElement;
+ let preference="light";
+ try {const saved=localStorage.getItem(key);if(["light","dark","system"].includes(saved))preference=saved;}catch(e){}
+ const media=window.matchMedia("(prefers-color-scheme: dark)");
+ function apply(){
+   const resolved=preference==="system"?(media.matches?"dark":"light"):preference;
+   root.dataset.theme=resolved;
+   const meta=document.querySelector('meta[name="theme-color"]');
+   if(meta)meta.content=resolved==="dark"?"#0b111d":"#F2F4F7";
+   const buttons=document.querySelectorAll("[data-appearance]");
+   buttons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.appearance===preference)));
+ }
+ apply();
+ if(media.addEventListener)media.addEventListener("change",()=>{if(preference==="system")apply();});
+ else if(media.addListener)media.addListener(()=>{if(preference==="system")apply();});
+ document.addEventListener("DOMContentLoaded",()=>{
+   apply();
+   document.querySelectorAll("[data-appearance]").forEach(button=>button.addEventListener("click",()=>{
+     preference=button.dataset.appearance;
+     try{localStorage.setItem(key,preference);}catch(e){}
+     apply();
+   }));
+ });
+})();
+</script>
 <style>
 :root{
   --bg:#070a0d;--panel:#10151a;--panel2:#0b1014;--line:#202930;
@@ -316,7 +344,6 @@ body{padding-bottom:88px}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#F2F4F7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Salary Tracker">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -416,6 +443,54 @@ footer{color:#53637a;font-size:11px}
 @media(max-width:650px){.grid,.forecast,.currency{grid-template-columns:minmax(0,1fr)} .woa-grid{grid-template-columns:minmax(0,1fr)} .salary-graph{height:190px}}
 @media(max-width:360px){.wrap{padding-left:10px;padding-right:10px}.card{padding:16px}.hero{padding:18px 16px}.nav-btn .nav-label{font-size:8px}.nav-btn{border-radius:15px}.board-time-stat b{font-size:12px}.history-contract-total{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Appearance controls and alternate theme */
+.appearance-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:5px;border:1px solid var(--line);background:var(--panel2);border-radius:18px}
+.appearance-options button{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;background:transparent;color:var(--muted);border-radius:13px;padding:8px 3px;font-size:12px;min-width:0}
+.appearance-options button[aria-pressed="true"]{color:var(--green);background:var(--panel);border-color:var(--line);box-shadow:0 2px 6px #17233a10}
+.appearance-options svg{width:19px;height:19px;flex:none}
+.appearance-note{margin-top:11px}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b111d;--panel:#141d2c;--panel2:#1b283a;--line:#2c3a4f;--text:#eef4fc;--muted:#aebed1;--green:#65dbad;--green2:#30b18f;--amber:#ffd685;--red:#ff9ca6}
+[data-theme="dark"] .card{background:var(--panel);border-color:var(--line);box-shadow:0 3px 15px #0003}
+[data-theme="dark"] .section-title,[data-theme="dark"] .kicker{color:var(--muted)}
+[data-theme="dark"] .hero{background:linear-gradient(145deg,#253956,#18283e 68%);border-color:#354963}
+[data-theme="dark"] .hero .kicker,[data-theme="dark"] .stat span{color:#c8d6e8}
+[data-theme="dark"] .badge{background:#13352f;border-color:#2d6857;color:#76e9bb}
+[data-theme="dark"] .badge:before{background:#65dbad}
+[data-theme="dark"] .brand-mark{background:#273b56;border:1px solid #3d5370}
+[data-theme="dark"] .board-time-card{background:var(--panel)}
+[data-theme="dark"] .row,[data-theme="dark"] .contract-month-summary{border-color:var(--line)}
+[data-theme="dark"] .progress{background:#2d3b50}
+[data-theme="dark"] .bar{background:#55d5a3}
+[data-theme="dark"] input{background:var(--panel2)!important;border-color:#43536a!important;color:var(--text)}
+[data-theme="dark"] input:focus{border-color:var(--green)!important;box-shadow:0 0 0 3px #65dbad25}
+[data-theme="dark"] input::placeholder{color:#9cabbd}
+[data-theme="dark"] button:not(.nav-btn):not([data-appearance]){background:#405778;color:#f7faff}
+[data-theme="dark"] button.secondary,[data-theme="dark"] .woa-actions button{background:#25364c!important;border-color:#40546e!important;color:var(--text)}
+[data-theme="dark"] .bigbox,[data-theme="dark"] .currency .box,[data-theme="dark"] .history-item,[data-theme="dark"] .woa-entry,[data-theme="dark"] .woa-stat,[data-theme="dark"] .history-item-rich,[data-theme="dark"] .history-backup,[data-theme="dark"] .history-complete-action{background:var(--panel2);border-color:var(--line)}
+[data-theme="dark"] .overtime-card.active{border-color:#3a886e}
+[data-theme="dark"] .ticker{background:var(--panel2);border-color:var(--line)}
+[data-theme="dark"] .tick{border-color:var(--line)}
+[data-theme="dark"] .tick .pair,[data-theme="dark"] footer{color:var(--muted)}
+[data-theme="dark"] .tick .price{color:var(--text)}
+[data-theme="dark"] .tick .live-dot{color:var(--green)}
+[data-theme="dark"] .contract-month-tab{background:var(--panel2)!important;color:var(--muted)!important;border-color:var(--line)}
+[data-theme="dark"] .contract-month-tab.active{background:#234b44!important;color:#8ff0c9!important;border-color:#397e68}
+[data-theme="dark"] .contract-month-list,[data-theme="dark"] .monthly-expenses-box,[data-theme="dark"] .contract-summary-box,[data-theme="dark"] .woa-total,[data-theme="dark"] .total-earned-row,[data-theme="dark"] .history-delete-row,[data-theme="dark"] .history-month{border-color:var(--line)}
+[data-theme="dark"] .total-earned-row:last-of-type{background:#203a35}
+[data-theme="dark"] .woa-remove{background:transparent!important;color:var(--red)!important}
+[data-theme="dark"] .history-delete-btn{background:#402834!important;color:#ffabb3!important;border-color:#73414d}
+[data-theme="dark"] .history-complete-action button{background:#65dbad!important;color:#09261e!important}
+[data-theme="dark"] .history-complete-action button:disabled{background:#324157!important;border-color:#516078;color:#c4d1e1!important}
+[data-theme="dark"] .salary-graph svg line[stroke="#202a30"]{stroke:#32435a}
+[data-theme="dark"] .salary-graph svg text{fill:var(--muted)}
+[data-theme="dark"] .salary-graph svg path[stroke="#65d18a"],[data-theme="dark"] .salary-graph svg circle[stroke="#65d18a"]{stroke:var(--green)}
+[data-theme="dark"] .salary-graph svg circle[fill="#0b1013"]{fill:var(--panel)}
+[data-theme="dark"] .bottom-nav-inner{background:#131d2c;border-color:#3d506a;box-shadow:0 10px 30px #0008}
+[data-theme="dark"] .nav-btn.active{background:#234b44;color:#82ecc3}
+[data-theme="dark"] .appearance-options button[aria-pressed="true"]{background:#234b44;border-color:#397e68;color:#8ff0c9}
+[data-theme="dark"] button:focus-visible,[data-theme="dark"] summary:focus-visible{outline-color:var(--green)}
 
 </style></head>
 <body>
@@ -527,6 +602,16 @@ footer{color:#53637a;font-size:11px}
   <div class="row"><span>Contract time</span><span id="elapsed">0D 00:00:00</span></div>
   <div class="row"><span>Expected contract salary</span><span id="contractTotal">$0.00</span></div>
  </div>
+</div>
+
+<div class="card screen-card screen-more appearance-card" id="appearanceCard">
+ <div class="section-title">APPEARANCE</div>
+ <div class="appearance-options" role="group" aria-label="Color theme">
+  <button type="button" data-appearance="light" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light</button>
+  <button type="button" data-appearance="dark" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.4A9 9 0 0 1 8.6 4 9 9 0 1 0 20 15.4z"/></svg>Dark</button>
+  <button type="button" data-appearance="system" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>System</button>
+ </div>
+ <div class="small appearance-note">System follows your device appearance.</div>
 </div>
 
 <div class="card screen-card screen-more" id="currencyCard">
